@@ -196,7 +196,7 @@ if hook_is_enabled "hooks.pre-commit.enabled"; then
     if hook_is_enabled "hooks.pre-commit.detectSecrets"; then
         if command -v detect-secrets-hook >/dev/null 2>&1; then
             if [ "${#STAGED_FILES[@]}" -gt 0 ]; then
-                LOCKFILE_REGEX='(?:^|/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock|Cargo\.lock|poetry\.lock|uv\.lock|skills-lock\.json|\.skill-lock\.json|approvals/[0-9a-f]{40}\.txt)$'
+                LOCKFILE_REGEX='(?:^|/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock|Cargo\.lock|poetry\.lock|uv\.lock|skills-lock\.json|\.skill-lock\.json|approvals/[0-9a-f]{40}\.txt|(?:_?locales|i18n|translations)/.*\.json)$'
                 if [ -f ".secrets.baseline" ]; then
                     detect-secrets-hook --baseline .secrets.baseline --exclude-files "$LOCKFILE_REGEX" "${STAGED_FILES[@]}"
                 else

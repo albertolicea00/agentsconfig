@@ -1,6 +1,7 @@
 # Changelog (`git/`)
 
 ## 2026-11-30
+- Changed: `git/hooks/pre-commit` — exclude JSON translation files under `locales/`, `_locales/`, `i18n/`, `translations/` from `detect-secrets-hook` (UI prompt strings keyed by words like password were flagged as Secret Keyword); Gitleaks still scans them
 - Changed: `git/hooks/pre-commit` — exclude `approvals/<40-hex sha>.txt` release approval records from `detect-secrets-hook` (their `reviewed-sha:` commit id was flagged as a Hex High Entropy String); Gitleaks still scans them
 
 ## 2026-11-22
