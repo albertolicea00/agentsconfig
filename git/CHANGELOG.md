@@ -1,5 +1,8 @@
 # Changelog (`git/`)
 
+## 2026-11-30
+- Changed: `git/hooks/pre-commit` — exclude `approvals/<40-hex sha>.txt` release approval records from `detect-secrets-hook` (their `reviewed-sha:` commit id was flagged as a Hex High Entropy String); Gitleaks still scans them
+
 ## 2026-11-22
 - Added: `git/hooks/pre-commit` — block mobile signing/keystore files (`*.jks`, `*.keystore`, `*.p8`, `*.mobileprovision`, `*.certSigningRequest`, `keystore.properties`, `signing.properties`) and Firebase/Google API credential files (`google-services.json`, `GoogleService-Info.plist`, `*-firebase-adminsdk-*.json`) while keeping public `.cer` certificates allowed; updated `git/scripts/test-secrets.sh` and `git/README.md`
 
