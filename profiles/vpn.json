@@ -1,0 +1,34 @@
+{
+    "bypass-apps": [
+        "warp-cli",
+        "warp-dex",
+        "warp-diag",
+        "warp-svc",
+        "warp-updater"
+    ],
+    "bypass-webs": [
+        "1.1.1.1",
+        "connectivity.cloudflareclient.com",
+        "engage.cloudflareclient.com",
+        "youtube.com",
+        "enzona.net",
+        "uclv.cu",
+        "visuales.uclv.cu/",
+        "mochila.uclv.cu",
+        "emby.uclv.cu",
+        "picta.cu",
+        "apklis.cu",
+        "admin.apklis.cu",
+        "console.apklis.cu",
+        "tienda.etecsa.cu",
+        "etecsa.cu",
+        "etecsa.net",
+        "secure.etecsa.net:8443",
+        "nauta.cu",
+        "portal.nauta.cu",
+        "webmail.nauta.cu",
+        "enet.cu",
+        "rem.cu",
+        "casero.rem.cu"
+    ]
+}
