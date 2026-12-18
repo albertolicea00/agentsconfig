@@ -11,10 +11,10 @@ COMMIT_MSG_FILE="${1:-}"
 if hook_is_enabled "hooks.commit-msg.enabled" \
     && hook_is_enabled "hooks.commit-msg.coAuthor" \
     && [ -n "$COMMIT_MSG_FILE" ] && [ -f "$COMMIT_MSG_FILE" ]; then
-    POLICY="$(git config --get hooks.coAuthorPolicy 2>/dev/null | tr -d '\r' | tr '[:upper:]' '[:lower:]' || echo warn)"
+    POLICY="$(git config --get hooks.coAuthorPolicy 2>/dev/null | tr -d '\r' | tr '[:upper:]' '[:lower:]' || echo block)"
     case "$POLICY" in
         warn|block|allow) ;;
-        *) POLICY="warn" ;;
+        *) POLICY="block" ;;
     esac
 
     if [ "$POLICY" != "allow" ]; then
