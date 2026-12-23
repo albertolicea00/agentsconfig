@@ -48,6 +48,7 @@ GUI apps launched from the macOS Dock/Finder (Unity, Godot, Android Studio, Xcod
 * `~/.android/avd` → `/Volumes/BlueCricialX10/SDKs/Android/AVD`
 * `~/Library/Android/sdk` → `/Volumes/BlueCricialX10/SDKs/Android/SDK`
 * `~/Library/Developer/Xcode/iOS DeviceSupport` → `/Volumes/BlueCricialX10/SDKs/iOS_DeviceSupport`
+* `~/Library/Containers/com.docker.docker/Data/vms/0/data` → `/Volumes/BlueCricialX10/Docker/DockerDesktop`
 
 ### `~/.zshrc` Configuration
 ```zsh
