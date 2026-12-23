@@ -1,6 +1,6 @@
 # MikroTik hAP lite — Surfshark VPN Wi-Fi
 
-Config applied on 2026-12-19 with Codex (session `01a28aed-679c-7cb3-93b3-6bc9e08e1deb`) and documented here from that session's log. It was not re-verified against the live router.
+Config applied on 2026-12-19 with Codex (session `01a28aed-679c-7cb3-93b3-6bc9e08e1deb`) and documented here from that session's log. The VPN bypass below was applied and tested on the live router on 2026-12-22.
 
 ## Device and network
 
@@ -41,6 +41,28 @@ Steps, all in [`surfshark-ikev2.rsc`](surfshark-ikev2.rsc):
 
    Upload the `.rsc` with `scp -O` first.
 4. Check: `/ip ipsec active-peers print` shows `established`, and a Wi-Fi client sees a Surfshark IP.
+
+## VPN bypass (`profiles/vpn.json`)
+
+Destinations in `bypass-webs` leave through the normal connection (`ether1` masquerade) instead of Surfshark. `bypass-apps` is for Mac processes and is ignored here.
+
+```
+profiles/microtik/gen-vpn-bypass.sh     # vpn.json -> vpn-bypass.rsc
+scp -O vpn-bypass.rsc admin@192.168.88.1:vpn-bypass.rsc
+/import file-name=vpn-bypass.rsc        # on the router
+```
+
+How it works: the tunnel's dynamic `src-nat` rewrites every LAN source to the mode-config address unless the destination is in `dst-address-list=!Surfshark-Miami-LAN`. The script `vpn-bypass-sync` (scheduler, every 30 min and at startup) resolves each host and keeps the IPs in that same list with `comment=vpn-bypass`. Those flows skip the src-nat, match no encrypt policy, and use the default masquerade. Plain `action=none` IPsec policies do not work, because src-nat runs before policy matching.
+
+Tested 2026-12-22 from a Wi-Fi client with `curl --interface en0 https://1.1.1.1/cdn-cgi/trace`: a normal destination exits with the Surfshark IP (US), and `1.1.1.1` exits with the main connection IP (CU), same as over Ethernet.
+
+Limits:
+- Matching is per IP. Ports and paths are dropped (`secure.etecsa.net:8443` bypasses the whole host IP) and subdomains need their own entry in `vpn.json`.
+- The router resolves the names itself. A host that rotates IPs or answers differently to the client can leak through the tunnel until the next sync.
+- First run: about 8 hosts did not resolve (`etecsa.net`, `nauta.cu`, `portal.nauta.cu`, `cuba.travel`, `gob.cu`, `gacetaoficial.gob.cu`, `sld.cu`, `ecured.cu`). The router's upstream DNS times out on some `.cu` names. They are retried each sync. Check with `/log print where message~"cannot resolve"`.
+- `youtube.com` alone catches little traffic, since video comes from `googlevideo.com`.
+- Remove everything: `/ip firewall address-list remove [find comment=vpn-bypass]`, `/system scheduler remove vpn-bypass-sync`, `/system script remove vpn-bypass-sync`.
+- Router backup before the change: `pre-vpn-bypass.rsc` in the router's Files.
 
 ## Secrets
 

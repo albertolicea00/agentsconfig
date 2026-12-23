@@ -1,6 +1,8 @@
 # Workspace Changelog
 
 ## 2026-12-22
+- Added: `profiles/microtik/gen-vpn-bypass.sh`, `profiles/microtik/vpn-bypass.rsc` — generate and install a RouterOS sync script that keeps `profiles/vpn.json` `bypass-webs` outside the Surfshark tunnel (address-list based, tested on the router)
+- Changed: `profiles/microtik/README.md` — document the VPN bypass mechanism, limits and rollback
 - Added: `profiles/microtik/` — MikroTik hAP lite profile with the Surfshark IKEv2 RouterOS script and README, reconstructed from the 2026-12-19 Codex session (no secrets)
 
 ## 2026-11-20
