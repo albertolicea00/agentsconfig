@@ -1,0 +1,3 @@
+# DNS suffixes whose resolved IPs are bypassed (matched against the router DNS cache).
+# Wildcard-style hosts like rr1---sn-xxxx.googlevideo.com cannot be listed in vpn.json.
+googlevideo.com
