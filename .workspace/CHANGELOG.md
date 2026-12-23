@@ -1,5 +1,8 @@
 # Workspace Changelog
 
+## 2026-12-22
+- Added: `profiles/microtik/` — MikroTik hAP lite profile with the Surfshark IKEv2 RouterOS script and README, reconstructed from the 2026-12-19 Codex session (no secrets)
+
 ## 2026-11-20
 - Changed: `README.md` — include `agents/skills-lock.json` tracked skills table and update `git/` area summary
 
